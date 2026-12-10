@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f3f6fc;
+  --foreground: #0b1120;
+  --card: rgba(255, 255, 255, 0.82);
+  --card-solid: #ffffff;
+  --card-foreground: #0b1120;
+  --muted: rgba(226, 232, 240, 0.68);
+  --muted-foreground: #475569;
+  --border: rgba(15, 23, 42, 0.1);
+  --border-highlight: rgba(255, 255, 255, 0.85);
+  --primary: #0d9488;
+  --primary-foreground: #ffffff;
+  --accent: #6366f1;
+  --accent-foreground: #ffffff;
+  --violet: #7c3aed;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --radius-card: 1.25rem;
+  --radius-pill: 9999px;
+  --shadow-glass: 0 12px 36px -12px rgba(15, 23, 42, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+  --glow-teal: rgba(20, 184, 166, 0.22);
+  --glow-violet: rgba(124, 58, 237, 0.18);
+}
+
+.dark {
+  --background: #060918;
+  --foreground: #f1f5f9;
+  --card: rgba(13, 19, 43, 0.72);
+  --card-solid: #0d132b;
+  --card-foreground: #f8fafc;
+  --muted: rgba(30, 41, 78, 0.56);
+  --muted-foreground: #a5b4cf;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-highlight: rgba(255, 255, 255, 0.08);
+  --primary: #2dd4bf;
+  --primary-foreground: #042f2e;
+  --accent: #818cf8;
+  --accent-foreground: #070b1e;
+  --violet: #a78bfa;
+  --destructive: #f87171;
+  --destructive-foreground: #450a0a;
+  --shadow-glass: 0 20px 50px -15px rgba(2, 6, 23, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  --glow-teal: rgba(45, 212, 191, 0.26);
+  --glow-violet: rgba(139, 92, 246, 0.24);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  html:not(.dark) {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading), var(--font-sans), system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Glass & Gradient Surfaces */
+.glass-card {
+  background: var(--card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-glass);
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(45, 212, 191, 0.45),
+    rgba(99, 102, 241, 0.28),
+    rgba(167, 139, 250, 0.42)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Shimmer skeleton */
+@keyframes refind-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--muted) 25%,
+    rgba(148, 163, 184, 0.24) 50%,
+    var(--muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: refind-shimmer 1.6s infinite linear;
+}
+
+/* AI Scan laser line */
+@keyframes refind-scan {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(1050%);
+    opacity: 0.2;
+  }
+}
+
+.scan-line {
+  animation: refind-scan 2s ease-in-out infinite;
+}
+
+/* Card shine sweep */
+@keyframes refind-shine {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.shine-sweep {
+  animation: refind-shine 4.2s ease-in-out infinite;
+}
+
+/* Aurora float */
+@keyframes aurora-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0) scale(1.06);
+  }
+}
+
+.aurora-blob {
+  animation: aurora-drift 16s ease-in-out infinite;
+}
+
+.aurora-blob-delayed {
+  animation: aurora-drift 20s ease-in-out infinite reverse;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  z-index: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob,
+  .aurora-blob-delayed,
+  .shine-sweep,
+  .scan-line,
+  .skeleton-shimmer {
+    animation: none !important;
+  }
+}
